@@ -4,8 +4,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Гостиницы Седоны</title>
     <link rel="stylesheet" href="css/styles.css">
+    <title>Гостиницы Седоны</title>
+    <link rel="icon" href="favicon.ico" sizes="32x32">
   </head>
 
   <body>
@@ -13,11 +14,11 @@
     <header class="page-header">
       <nav class="navigation">
           <a class="logo" href="index.html">
-            <img class="logo" src="img/logo-sedona.svg" width="140" height="70" alt="Логотип города Седона">
+            <img class="header-logo-image" src="img/logo-sedona.svg" width="140" height="70" alt="Логотип города Седона">
           </a>
         <ul class="navigation-list">
           <li class="navigation-item">
-            <a href="index.html" class="navigation-link">Главная</a>
+            <a class="navigation-link" href="index.html">Главная</a>
           </li>
           <li class="navigation-item">
             <a href="#" class="navigation-link">О Седоне</a>
@@ -28,12 +29,12 @@
       </ul>
       <ul class="navigation-list navigation-user">
         <li class="navigation-item">
-          <a href="#" class="navigation-user-link">
+          <a href="#" class="navigation-user-link navigation-link-search">
             <span class="visually-hidden">Поиск</span>
           </a>
         </li>
         <li class="navigation-item">
-          <a href="#" class="navigation-user-link">
+          <a href="#" class="navigation-user-link navigation-link-favorite">
             <span class="visually-hidden">Избранное</span>
             <span class="user-favorites-counter">12</span>
           </a>
@@ -51,17 +52,12 @@
         <h1 class="inner-header-title">Гостиницы Седоны</h1>
         <ol class="breadcrumbs">
           <li class="breadcrumbs-item">
-            <a class="breadcrumbs-link breadcrumbs-home-link" href="index.html">
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" aria-hidden="true" focusable="false"
-                    fill="none" viewBox="0 0 12 12">
-                    <path fill="currentColor" d="M6 0 0 5.8V12h12V5.8zm5 11H1V6.2l5-4.8 5 4.8z" />
-                    <path fill="currentColor" d="M4 10h1V7.5h2V10h1V6.5H4z" />
-              </svg>
+            <a class="breadcrumbs-item-link breadcrumbs-home-link" href="index.html">
               <span class="visually-hidden">Главная</span>
             </a>
           </li>
           <li class="breadcrumbs-item">
-            <a class="breadcrumbs-link" aria-current="page">Гостиницы</a>
+            <a class="breadcrumbs-item-link" aria-current="page">Гостиницы</a>
           </li>
         </ol>
       </header>
@@ -190,7 +186,7 @@
           <p class="hotels-item-type">Гостиница</p>
           <p class="hotels-item-price">От 4000 ₽</p>
           <a class="button small-button hotels-item-button button-prime" href="#">Подробнее</a>
-          <button class="button small-button hotels-item-favorite button-second" type="button">В избранное</button>
+          <button class="button small-button hotels-item-button button-second" type="button">В избранное</button>
           <p class="hotels-item-rating stars-four">
             <span class="visually-hidden">4 звезды</span>
           </p>
@@ -207,7 +203,7 @@
           <p class="hotels-item-type">Гостиница</p>
           <p class="hotels-item-price">От 5000 ₽</p>
           <a class="button small-button hotels-item-button button-prime" href="#">Подробнее</a>
-          <button class="button small-button hotels-item-favorite button-second button-favorite" type="button">В избранное</button>
+          <button class="button small-button hotels-item-button button-favorite" type="button">В избранном</button>
           <p class="hotels-item-rating stars-four">
             <span class="visually-hidden">4 звезды</span>
           </p>
@@ -224,7 +220,7 @@
           <p class="hotels-item-type">Гостиница</p>
           <p class="hotels-item-price">От 2500 ₽</p>
           <a class="button small-button hotels-item-button button-prime" href="#">Подробнее</a>
-          <button class="button small-button hotels-item-favorite button-second" type="button">В избранное</button>
+          <button class="button small-button hotels-item-button button-second" type="button">В избранное</button>
           <p class="hotels-item-rating stars-three">
             <span class="visually-hidden">3 звезды</span>
           </p>
@@ -241,7 +237,7 @@
           <p class="hotels-item-type">Гостиница</p>
           <p class="hotels-item-price">От 1500 ₽</p>
           <a class="button small-button hotels-item-button button-prime" href="#">Подробнее</a>
-          <button class="button small-button hotels-item-favorite button-second" type="button">В избранное</button>
+          <button class="button small-button hotels-item-button button-second" type="button">В избранное</button>
           <p class="hotels-item-rating stars-two">
             <span class="visually-hidden">2 звезды</span>
           </p>
@@ -249,7 +245,7 @@
           </li>
         </ul>
 
-        <ul class="pagination">
+        <ol class="pagination">
           <li class="pagination-item">
             <a href="#" class="pagination-item-link big-button" aria-current="page">1</a>
           </li>
@@ -268,12 +264,12 @@
           <li class="pagination-item">
             <a href="#" class="pagination-item-link big-button button-second">10</a>
           </li>
-        </ul>
+        </ol>
       </section>
 
       <section class="subscribe">
         <h2 class="subscribe-title">Подпишитесь на рассылку</h2>
-        <p class="subscribe-subtext">Только полезная информация и никакого спама, честное бойскаутское!</p>
+        <p class="subscribe-subtext subtext">Только полезная информация и никакого спама, честное бойскаутское!</p>
         <form class="subscribe-form" action="https://echo.htmlacademy.ru/" method="post">
           <label class="visually-hidden" for="subscribe-email">E-mail</label>
           <input class="subscribe-form-input" type="email" name="subscribe-email" id="subscribe-email" placeholder="Ваш e-mail" required>

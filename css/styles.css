@@ -56,6 +56,8 @@ body {
 
 .navigation {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .navigation-list {
@@ -73,25 +75,37 @@ body {
   align-items: center;
 }
 
-.navigation-user .navigation-item:nth-child(1) .navigation-user-link {
+.navigation-link-search {
   background-image: url("../img/icons/search.svg");
   background-repeat: no-repeat;
   background-position: center;
+  width: 20px;
+  height: 20px;
 }
 
-.navigation-user .navigation-item:nth-child(2) .navigation-user-link {
+.navigation-link-favorite {
   background-image: url("../img/icons/heart.svg");
   background-repeat: no-repeat;
   background-position: center;
   position: relative;
+  width: 20px;
+  height: 20px;
 }
 
 .logo {
   margin-right: 30px;
 }
 
+.logo:focus {
+  outline: none;
+}
+
 .header-logo-image {
   width: 140px;
+  display: block;
+  margin-bottom: -6px;
+  position: relative;
+  z-index: 2;
 }
 
 .navigation-link {
@@ -102,6 +116,19 @@ body {
   text-decoration: none;
   padding: 20px 16px;
   display: block;
+}
+
+.navigation-link:hover {
+  color: #756257;
+}
+
+.navigation-link:focus {
+  color: #756257;
+  outline: none;
+}
+
+.navigation-link:active {
+  color: rgba(117, 97, 87, 0.3);
 }
 
 .navigation-link[aria-current="page"] {
@@ -121,12 +148,23 @@ body {
 .navigation-user-link {
   text-decoration: none;
   display: block;
-  min-width: 20px;
-  min-height: 20px;
 }
 
 .navigation-user-link:not(.button) {
   padding: 32px 22px;
+}
+
+.navigation-user-link:not(.button):hover {
+  opacity: 0.6;
+}
+
+.navigation-user-link:not(.button):focus {
+  opacity: 0.6;
+  outline: none;
+}
+
+.navigation-user-link:not(.button):active {
+  opacity: 0.3;
 }
 
 .navigation-user-link.button {
@@ -142,7 +180,8 @@ body {
   padding: 5px;
   border-radius: 50%;
   position: absolute;
-  top: 10px;
+  top: 18%;
+  right: 10%;
 }
 
 /* Buttons */
@@ -571,11 +610,31 @@ body {
   row-gap: 5px;
 }
 
-.breadcrumbs-link {
+.breadcrumbs-item {
+  position: relative;
+  padding-right: 18px;
+}
+
+.breadcrumbs-item:not(:first-child) {
+  margin-left: 10px;
+}
+
+.breadcrumbs-item-link {
   font-size: 16px;
   color: inherit;
   text-decoration: none;
-  margin-right: 28px;
+}
+
+.breadcrumbs-item-link[href]:hover {
+  opacity: 0.6;
+}
+
+.breadcrumbs-item-link[href]:focus {
+  outline: none;
+}
+
+.breadcrumbs-item-link[href]:active {
+  opacity: 0.3;
 }
 
 .breadcrumbs-home-link {
@@ -586,8 +645,37 @@ body {
   justify-content: center;
 }
 
-.breadcrumbs-home-link svg {
-  fill: #ffffff;
+.breadcrumbs-home-link {
+  background-image: url("../img/icons/home.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 13px;
+  height: 15px;
+  display: block;
+}
+
+.breadcrumbs-item::after {
+  content: '';
+  background-image: url("../img/icons/arrow-right.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  position: absolute;
+  width: 7px;
+  height: 10px;
+  display: block;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.breadcrumbs-item:last-child::after {
+  content: none;
+}
+
+.catalog-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 70px;
 }
 
 .catalog-filter-group {
@@ -596,37 +684,23 @@ body {
   padding: 0;
 }
 
-.catalog-filter-group:nth-child(odd) {
-  margin-right: 70px;
-}
-
-.catalog-filter-group:first-child {
-  width: 150px;
-}
-
 .catalog-filter-group:nth-child(2) {
-  width: 150px;
-  margin-right: 140px;
-}
-
-.catalog-filter-group:nth-child(3) {
-  width: 288px;
+  margin-right: auto;
 }
 
 .button-container {
-  width: 191px;
+  gap: 32px;
   margin-top: auto;
   display: flex;
   flex-direction: column;
 }
 
 .button-submit {
-  padding: 8px 0;
-  margin-bottom: 32px;
+  padding: 8px 50px;
 }
 
 .button-reset {
-  padding: 8px 0;
+  padding: 8px 57px;
 }
 
 .catalog-filter-list {
@@ -642,12 +716,7 @@ body {
 .price-container {
   display: flex;
   margin-bottom: 36px;
-}
-
-.catalog-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 70px;
+  gap: 2px;
 }
 
 .catalog-filter-title {
@@ -663,21 +732,8 @@ body {
   line-height: 23px;
 }
 
-.control-input {
-  gap: 16px;
-}
-
-.select-control {
-  font-family: inherit;
-  font-size: inherit;
-  color: inherit;
-  line-height: inherit;
-  font-weight: inherit;
-  padding: 11px 0 11px 18px;
-  border: 2px solid #e5e5e5;
-  margin-right: 70px;
-  border-radius: 4px;
-  width: 292px;
+.filter-range-control {
+  position: relative;
 }
 
 .catalog-filter-input {
@@ -691,7 +747,6 @@ body {
 }
 
 .catalog-filter-input-from {
-  margin-right: 2px;
   border-radius: 4px 0 0 4px;
 }
 
@@ -711,6 +766,24 @@ body {
   text-transform: lowercase;
 }
 
+.select-control {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  padding: 14px 0 11px 18px;
+  border: 2px solid #e5e5e5;
+  border-radius: 4px;
+  width: 292px;
+  flex-shrink: 0;
+  appearance: none;
+  cursor: pointer;
+  background-image: url(../img/icons/arrow-selector.svg);
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+}
+
 .hotels-founded {
   padding: 50px 70px 60px;
 }
@@ -719,6 +792,7 @@ body {
   display: flex;
   margin-bottom: 40px;
   align-items: center;
+  gap: 70px;
 }
 
 .hotels-founded-text {
@@ -733,13 +807,14 @@ body {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  min-width: 160px;
+  flex-shrink: 0;
 }
 
 .cards-order {
   width: 48px;
   text-decoration: none;
   height: 48px;
-  margin-right: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -764,19 +839,16 @@ body {
   border-color: #000000;
 }
 
-.cards-order:last-child {
-  margin-right: 0;
-}
-
 .hotels-list {
   list-style-type: none;
   padding: 0;
   margin: 0;
-  margin-bottom: 80px;
+  margin-bottom: 40px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-
+  padding-bottom: 40px;
+  border-bottom: 1px solid #e5e5e5;
 }
 
 .hotels-item {
@@ -786,6 +858,7 @@ body {
   grid-template-columns: 1fr 1fr;
   padding: 20px;
   gap: 16px 20px;
+  align-items: center;
 }
 
 .hotels-item-link {
@@ -794,6 +867,23 @@ body {
 
 .hotels-image-link, .hotels-title-link {
   grid-column: 1 / -1;
+  margin-bottom: auto;
+}
+
+.hotels-title-link:hover .hotels-item-title {
+  color: #756257;
+}
+
+.hotels-title-link:focus .hotels-item-title {
+  color: #756257;
+}
+
+.hotels-title-link:focus {
+  outline: none;
+}
+
+.hotels-title-link:active .hotels-item-title {
+  color: rgba(117, 97, 87, 0.3);
 }
 
 .hotels-item-image {
@@ -820,20 +910,8 @@ body {
   justify-self: end;
 }
 
-.hotels-item-star::before {
-  content: url("../img/icons/star.svg");
-  display: inline-block;
-  width: 18px;
-  height: 17px;
-}
-
 .hotels-item-button {
-  padding: 8px 26px;
-  text-decoration: none;
-}
-
-.hotels-item-favorite {
-  padding: 8px 18px;
+  padding: 8px 10px;
   text-decoration: none;
 }
 
@@ -845,6 +923,7 @@ body {
   padding: 8px 21px;
   background-color: #f2f2f2;
   border-radius: 4px;
+  margin-top: auto;
 }
 
 .hotels-item-rating {
@@ -898,21 +977,23 @@ body {
   margin: 0;
 }
 
+.pagination-item-link[aria-current="page"] {
+  background-color: #f2f2f2;
+  color: #000000;
+}
+
 .pagination-item-link {
   color: #ffffff;
   font-weight: 700;
   text-decoration: none;
-  display: block;
-  width: 60px;
-  height: 60px;
-  padding: 12px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 60px;
+  min-height: 60px;
+  padding: 12px 10px;
   text-align: center;
   border-radius: 4px;
-}
-
-.pagination-item-link[aria-current="page"] {
-  background-color: #f2f2f2;
-  color: #000000;
 }
 
 .pagination-item-dots {
@@ -927,10 +1008,11 @@ body {
 .page-footer {
   background-color: #ffffff;
   color: #000000;
-  padding: 40px 70px 30px;
+  padding: 45px 70px 35px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .page-footer-social-list {
@@ -954,7 +1036,6 @@ body {
 .page-footer-logo-link {
   width: 115px;
   height: 33px;
-  position: relative;
   display: block;
   color: #000000;
 }
@@ -973,11 +1054,7 @@ body {
 }
 
 .page-footer-logo-icon {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  display: block;
   margin: auto;
 }
 
@@ -990,11 +1067,6 @@ body {
 }
 
 .page-footer-social-icon {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  left: 0;
   margin: auto;
 }
 
