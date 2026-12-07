@@ -171,5 +171,81 @@
       </a>
     </footer>
       </div>
+
+      <div class="modal-container modal-container-close">
+      <div class="modal">
+        <button class="modal-close-button">
+          <span class="visually-hidden">Закрыть</span>
+        </button>
+        <section class="modal-content">
+          <h2 class="modal-title">Поиск гостиницы в Седоне</h2>
+          <form class="modal-search-form" action="https://echo.htmlacademy.ru/" method="post">
+            <label class="modal-seacrh-label" for="date-of-entry">Дата заезда:</label>
+            <div class="modal-seacrh-container">
+              <input class="modal-seacrh-field" type="text" name="date-of-entry" id="date-of-entry"
+                placeholder="Укажите дату">
+              <p class=" modal-seacrh-subtext modal-seacrh-error">Мы не можем отправить вас в прошлое.</p>
+            </div>
+
+            <label class="modal-seacrh-label" for="departure-date">Дата выезда:</label>
+            <div class="modal-seacrh-container">
+              <input class="modal-seacrh-field" type="text" name="departure-date" id="departure-date"
+                placeholder="Укажите дату">
+              <p class="modal-seacrh-subtext">На эти даты есть свободные номера. Пока есть.</p>
+
+            </div>
+
+            <div class="field-group peolpe-counter-field">
+              <div class="people-counter">
+                <label class="people-counter-label" for="adults-on-trip">Взрослые:</label>
+                <div class="counter">
+                  <button class="counter-button counter-button-min" type="button">
+                    <span class="visually-hidden">Уменьшить количество пассажиров</span>
+                  </button>
+                  <input class="modal-seacrh-counter" type="number" name="adults-on-trip" id="adults-on-trip" value="2">
+                  <button class="counter-button counter-button-max" type="button">
+                    <span class="visually-hidden">Добавить количество пассажиров</span>
+                  </button>
+                </div>
+              </div>
+              <div class="people-counter">
+                <span class="form-label">
+                  <label class="people-counter-label people-counter-label-children" for="children-on-trip">Дети:</label>
+                  <span class="tooltip">
+                    <button class="tooltip-toggle" type="button" aria-labelledby="tooltip-label-children">
+                      <svg class="tooltip-icon" xmlns="http://www.w3.org/2000/svg" width="26" height="26"
+                        aria-hidden="true" focusable="false" fill="none" viewBox="0 0 26 26">
+                        <circle cx="13" cy="13" r="13" fill="currentColor" />
+                        <path fill="#fff" fill-rule="evenodd" d="M12 7h2v2h-2zm2 12h-2v-9h2z" clip-rule="evenodd" />
+                      </svg>
+                    </button>
+                    <span class="tooltip-text" role="tooltip" id="tooltip-label-children">Укажите количество детей,
+                      которые будут с вами, возраст
+                      которых от 6 до
+                      18 лет. Дети до 6 лет размещаются бесплатно.</span>
+                  </span>
+                </span>
+                <div class="counter">
+                  <button class="counter-button counter-button-min" type="button">
+                    <span class="visually-hidden">Уменьшить количество пассажиров</span>
+                  </button>
+                  <input class="modal-seacrh-counter" type="number" name="adults-on-trip" id="adults-on-trip" value="2">
+                  <button class="counter-button counter-button-max" type="button">
+                    <span class="visually-hidden">Добавить количество пассажиров</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button class="button button-secondary modal-seacrh-button" type="submit">
+              Найти
+            </button>
+          </form>
+
+        </section>
+
+      </div>
+
+    </div>
     </body>
 </html>

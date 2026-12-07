@@ -68,17 +68,23 @@
             <ul class="catalog-filter-list">
               <li class="catalog-filter-item">
                 <label class="control" for="control-input-pool">
-                  <input class="control-input" id="control-input-pool" type="checkbox" name="pool" checked>Бассейн
+                  <input class="visually-hidden control-input" id="control-input-pool" type="checkbox" name="pool">
+                  <span class="control-mark-checkbox"></span>
+                  Бассейн
                 </label>
               </li>
               <li class="catalog-filter-item">
                 <label class="control" for="control-input-parking">
-                  <input class="control-input" id="control-input-parking" type="checkbox" name="parking" checked>Парковка
+                  <input class="visually-hidden control-input" id="control-input-parking" type="checkbox" name="parking">
+                  <span class="control-mark-checkbox"></span>
+                  Парковка
                 </label>
               </li>
               <li class="catalog-filter-item">
                 <label class="control" for="control-input-wifi">
-                  <input class="control-input" id="control-input-wifi" type="checkbox" name="wi-fi">Wi-Fi
+                  <input class="visually-hidden control-input" id="control-input-wifi" type="checkbox" name="wi-fi">
+                  <span class="control-mark-checkbox"></span>
+                  Wi-Fi
                 </label>
               </li>
             </ul>
@@ -89,17 +95,23 @@
             <ul class="catalog-filter-list">
               <li class="catalog-filter-item">
                 <label class="control">
-                  <input class="control-input" type="radio" name="type-of-accommodation" value="hotel" checked>Гостиница
+                  <input class="visually-hidden control-input" id="control-input-hotel" type="radio" name="type-of-accommodation" value="hotel" checked>
+                  <span class="control-mark-radio"></span>
+                  Гостиница
                 </label>
               </li>
               <li class="catalog-filter-item">
                 <label class="control">
-                  <input class="control-input" type="radio" name="type-of-accommodation" value="motel">Мотель
+                  <input class="visually-hidden control-input" type="radio" name="type-of-accommodation" value="motel">
+                  <span class="control-mark-radio"></span>
+                  Мотель
                 </label>
               </li>
               <li class="catalog-filter-item">
                 <label class="control">
-                  <input class="control-input" type="radio" name="type-of-accommodation" value="apartments">Апартаменты
+                  <input class="visually-hidden control-input" type="radio" name="type-of-accommodation" value="apartments">
+                  <span class="control-mark-radio"></span>
+                  Апартаменты
                 </label>
               </li>
             </ul>
@@ -118,12 +130,17 @@
               </label>
             </div>
 
-            <button class="filter-range-toggle-min" type="button">
-              <span class="visually-hidden">Минимальная цена</span>
-            </button>
-            <button class="filter-range-toggle-max" type="button">
-              <span class="visually-hidden">Максимальная цена</span>
-            </button>
+            <div class="filter-range">
+                <div class="filter-range-bar" style="left: 0; width: 226px;">
+                  <button class="filter-range-toggle filter-range-toggle-min" type="button">
+                    <span class="visually-hidden">Минимальная цена</span>
+                  </button>
+                  <button class="filter-range-toggle filter-range-toggle-max" type="button">
+                    <span class="visually-hidden">Максимальная цена</span>
+                  </button>
+                </div>
+              </div>
+
           </fieldset>
 
         <div class="button-container">
@@ -146,29 +163,16 @@
         <ul class="sorting-view">
           <li class="sorting-view-item">
             <a class="cards-order cards-view-card" href="catalog.html?view=tile" aria-current="page">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="14" aria-hidden="true" focusable="false"
-                    fill="none" viewBox="0 0 16 14">
-                    <path fill="#000" d="M4 0H0v6h4zM16 0h-4v6h4zM10 0H6v6h4zM4 8H0v6h4zM16 8h-4v6h4zM10 8H6v6h4z" />
-              </svg>
               <span class="visually-hidden"> Показать карточки</span>
             </a>
           </li>
           <li class="sorting-view-item">
             <a class="cards-order cards-view-big-card" href="catalog.html?view=card">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="14" aria-hidden="true" focusable="false"
-                    fill="none" viewBox="0 0 16 14">
-                    <path fill="#000" d="M16 12H0v2h16zM14 2v6H2V2zm2-2H0v10h16z" />
-              </svg>
               <span class="visually-hidden">Показать большие карточки</span>
             </a>
           </li>
           <li class="sorting-view-item">
             <a class="cards-order cards-view-list" href="catalog.html?view=list">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="14" aria-hidden="true" focusable="false"
-                    fill="none" viewBox="0 0 16 14">
-                    <path fill="#000"
-                      d="M2 0H0v2h2zM16 0H4v2h12zM2 4H0v2h2zM16 4H4v2h12zM2 8H0v2h2zM16 8H4v2h12zM2 12H0v2h2zM16 12H4v2h12z" />
-              </svg>
               <span class="visually-hidden">Показать список</span>
             </a>
           </li>
@@ -177,10 +181,10 @@
 
         <ul class="hotels-list">
           <li class="hotels-item">
-            <a class="hotels-item-link hotels-image-link" href="#">
+            <a class="hotels-item-link hotels-image-link" href="#" tabindex="-1">
               <img class="hotels-item-image" src="img/hotels/Amara-Resort-&-Spa.jpg" alt="Вид из Amara Resort & Spa" width="300" height="212">
             </a>
-            <a class="hotels-item-link hotels-title-link" href="#">
+            <a class="hotels-item-link hotels-title-link" href="#" tabindex="-1">
               <h3 class="hotels-item-title">Amara Resort & Spa</h3>
             </a>
           <p class="hotels-item-type">Гостиница</p>
@@ -194,10 +198,10 @@
           </li>
 
           <li class="hotels-item">
-            <a class="hotels-item-link hotels-image-link" href="#">
+            <a class="hotels-item-link hotels-image-link" href="#" tabindex="-1">
               <img class="hotels-item-image" src="img/hotels/Villas-at-Poco-Diablo.jpg" alt="Вид из Villas at Poco Diablo" width="300" height="212">
             </a>
-            <a class="hotels-item-link hotels-title-link" href="#">
+            <a class="hotels-item-link hotels-title-link" href="#" tabindex="-1">
               <h3 class="hotels-item-title">Villas at Poco Diablo</h3>
             </a>
           <p class="hotels-item-type">Гостиница</p>
@@ -211,10 +215,10 @@
           </li>
 
           <li class="hotels-item">
-            <a class="hotels-item-link hotels-image-link" href="#">
+            <a class="hotels-item-link hotels-image-link" href="#" tabindex="-1">
               <img class="hotels-item-image" src="img/hotels/Desert-Quail-Inn.jpg" alt="Вид из Desert Quail Inn" width="300" height="212">
             </a>
-            <a class="hotels-item-link hotels-title-link" href="#">
+            <a class="hotels-item-link hotels-title-link" href="#" tabindex="-1">
               <h3 class="hotels-item-title">Desert Quail Inn</h3>
             </a>
           <p class="hotels-item-type">Гостиница</p>
@@ -228,10 +232,10 @@
           </li>
 
           <li class="hotels-item">
-            <a class="hotels-item-link hotels-image-link" href="#">
+            <a class="hotels-item-link hotels-image-link" href="#" tabindex="-1">
               <img class="hotels-item-image" src="img/hotels/GreenTree-Inn.jpg" alt="Вид из GreenTree Inn" width="300" height="212">
             </a>
-            <a class="hotels-item-link hotels-title-link" href="#">
+            <a class="hotels-item-link hotels-title-link" href="#" tabindex="-1">
               <h3 class="hotels-item-title">GreenTree Inn</h3>
             </a>
           <p class="hotels-item-type">Гостиница</p>
